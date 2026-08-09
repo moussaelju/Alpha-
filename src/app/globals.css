@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background, #050505);
+    background-image:
+      radial-gradient(circle at 15% 0%, var(--color-gold-glow, rgba(212,175,55,0.08)), transparent 40%),
+      radial-gradient(circle at 85% 100%, var(--color-gold-glow-soft, rgba(212,175,55,0.05)), transparent 40%);
+  }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--color-background, #050505); }
+  ::-webkit-scrollbar-thumb { background: #1F1F1F; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-gold, #D4AF37); }
+
+  /* Respect the user's OS-level motion preference platform-wide,
+     rather than relying on every individual Framer Motion usage to
+     check it itself. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Visible keyboard-focus ring everywhere, beyond the per-component
+     focus-visible classes already used on buttons/inputs. */
+  a:focus-visible, button:focus-visible, input:focus-visible,
+  select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--color-gold, #D4AF37);
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: absolute;
+    right: 1rem;
+    top: -3rem;
+    z-index: 100;
+    background: var(--color-gold, #D4AF37);
+    color: #000;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: top 0.2s;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.06];
+  }
+  .glass-gold {
+    @apply bg-gold/[0.04] backdrop-blur-xl border border-gold/20;
+  }
+  .text-gradient-gold {
+    @apply bg-gold-gradient bg-clip-text text-transparent;
+  }
+}
